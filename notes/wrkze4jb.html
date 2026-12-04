@@ -36,49 +36,49 @@
 <style>
 :root {
 	--max: 750px;
-	--text: #1a1a1a;
-	--muted: #666;
-	--bg: #fff;
-	--accent: #134538;
-	--accent-light: #1a5c4a;
+	--text: #14212b;
+	--muted: #5b7183;
+	--bg: #fafcfd;
+	--accent: #0b5c8a;
+	--accent-light: #13729f;
 	--accent-on: #fff;
-	--border: #e5e5e5;
-	--code-bg: #f5f5f5;
+	--border: #dfe8ee;
+	--code-bg: #eef4f8;
 	--card-bg: #fff;
-	--pre-bg: #f5f6f4;
-	--pre-fg: #24292e;
-	--graph-note: #22896a;
+	--pre-bg: #eef3f7;
+	--pre-fg: #1e2f3c;
+	--graph-note: #0e7fae;
 	--callout-tint: 10%;
 }
 [data-theme="dark"] {
-	--text: #c9d1d9;
-	--muted: #8b949e;
-	--bg: #0d1117;
-	--accent: hsl(212, 100%, calc(67% - 3.8%));
-	--accent-light: hsl(212, 100%, calc(67% + 3.8%));
-	--accent-on: #fff;
-	--border: #30363d;
-	--code-bg: #161b22;
-	--card-bg: #161b22;
-	--pre-bg: #161b22;
-	--pre-fg: #c9d1d9;
-	--graph-note: hsl(212, 100%, calc(67% - 3.8%));
+	--text: #e6eef4;
+	--muted: #8ca3b4;
+	--bg: #06121a;
+	--accent: #58b7e6;
+	--accent-light: #7cc8ef;
+	--accent-on: #04121b;
+	--border: #152733;
+	--code-bg: #0c1e2a;
+	--card-bg: #0a1a24;
+	--pre-bg: #081722;
+	--pre-fg: #d5e4ee;
+	--graph-note: #58b7e6;
 	--callout-tint: 16%;
 }
 @media (prefers-color-scheme: dark) {
 	:root:not([data-theme="light"]) {
-	--text: #c9d1d9;
-	--muted: #8b949e;
-	--bg: #0d1117;
-	--accent: hsl(212, 100%, calc(67% - 3.8%));
-	--accent-light: hsl(212, 100%, calc(67% + 3.8%));
-	--accent-on: #fff;
-	--border: #30363d;
-	--code-bg: #161b22;
-	--card-bg: #161b22;
-	--pre-bg: #161b22;
-	--pre-fg: #c9d1d9;
-	--graph-note: hsl(212, 100%, calc(67% - 3.8%));
+	--text: #e6eef4;
+	--muted: #8ca3b4;
+	--bg: #06121a;
+	--accent: #58b7e6;
+	--accent-light: #7cc8ef;
+	--accent-on: #04121b;
+	--border: #152733;
+	--code-bg: #0c1e2a;
+	--card-bg: #0a1a24;
+	--pre-bg: #081722;
+	--pre-fg: #d5e4ee;
+	--graph-note: #58b7e6;
 	--callout-tint: 16%;
 	}
 }
@@ -192,6 +192,117 @@ main {
 	max-width: var(--max); margin: 0 auto; padding: 4rem 1.5rem 3rem;
 }
 
+
+#note-content { font-size: 1rem; overflow-wrap: break-word; }
+#note-content h1, #note-content h2, #note-content h3,
+#note-content h4, #note-content h5, #note-content h6 {
+	font-weight: 700; letter-spacing: -0.02em; line-height: 1.3;
+	margin: 2rem 0 0.75rem; scroll-margin-top: 1.5rem;
+}
+#note-content h1 { font-size: 1.85rem; margin-top: 2.4rem; padding-bottom: 0.5rem; border-bottom: 1px solid var(--border); }
+#note-content h2 { font-size: 1.4rem; margin-top: 2.2rem; }
+#note-content h3 { font-size: 1.18rem; }
+#note-content h4 { font-size: 1.06rem; color: var(--text); margin-top: 1.8rem; }
+#note-content h5 { font-size: 0.98rem; color: var(--text); }
+#note-content h6 { font-size: 0.9rem; color: var(--muted); }
+#note-content p { margin: 0.85rem 0; }
+#note-content ul, #note-content ol { margin: 0.85rem 0 0.85rem 1.4rem; }
+#note-content li { margin: 0.35rem 0; }
+#note-content li > ul, #note-content li > ol { margin: 0.25rem 0 0.25rem 1.2rem; }
+#note-content a {
+	color: var(--accent); text-decoration: none;
+	border-bottom: 1px solid transparent; transition: border-color .15s;
+}
+#note-content a:hover { border-bottom-color: var(--accent); }
+#note-content code {
+	background: var(--code-bg); padding: 0.18em 0.45em; border-radius: 6px;
+	font-size: 0.86em; font-family: 'SF Mono', 'Menlo', monospace;
+}
+#note-content pre {
+	background: var(--pre-bg); color: var(--pre-fg);
+	border: 1px solid var(--border);
+	padding: 1rem; border-radius: 12px;
+	overflow-x: auto; font-size: 0.85rem; line-height: 1.6;
+	font-family: 'SF Mono', 'Menlo', monospace; margin: 1rem 0;
+	position: relative;
+}
+#note-content pre code { background: transparent; padding: 0; font-size: 1em; }
+#note-content pre[data-lang]::before {
+	content: attr(data-lang);
+	position: absolute; top: 7px; left: 12px;
+	font-size: 0.66rem; font-weight: 600; letter-spacing: 0.05em;
+	color: var(--muted); opacity: 0.75; text-transform: lowercase;
+	font-family: -apple-system, sans-serif;
+}
+#note-content pre[data-lang] { padding-top: 1.9rem; }
+#note-content blockquote {
+	border-left: 3px solid var(--accent); padding: 0.5rem 1rem;
+	margin: 1rem 0; color: var(--muted); background: var(--code-bg);
+	border-radius: 0 8px 8px 0;
+}
+#note-content img { max-width: 100%; height: auto; border-radius: 8px; margin: 1rem 0; }
+/* YouTube embeds fill the column at 16:9 (Obsidian's fixed 600×350 box letterboxes on phones) */
+#note-content iframe.external-embed[src*="youtube"] {
+	display: block; width: 100%; height: auto; aspect-ratio: 16 / 9;
+	border: 0; border-radius: 8px; margin: 1rem 0;
+}
+#note-content table {
+	border-collapse: collapse; margin: 1rem 0;
+	font-size: 0.9rem;
+	/* wide tables scroll inside themselves instead of panning the page */
+	display: block; width: max-content; min-width: 60%; max-width: 100%;
+	overflow-x: auto;
+}
+#note-content th, #note-content td {
+	border: none; border-bottom: 1px solid var(--border);
+	padding: 0.65rem 0.9rem; text-align: left; vertical-align: top;
+}
+#note-content th { font-weight: 700; font-size: 0.85rem; color: var(--muted); border-bottom-width: 2px; }
+#note-content tr:last-child td { border-bottom: none; }
+#note-content hr { border: none; border-top: 1px solid var(--border); margin: 2rem 0; }
+#note-content mark { background: rgba(233,133,162,0.25); padding: 0 0.2rem; border-radius: 3px; }
+/* callouts: tinted with their own color (no left accent bar). The title mixes the callout color with the
+   body text color, so it darkens on light palettes and lightens on dark ones (>= 4.8:1 on every palette). */
+#note-content .callout {
+	--co: var(--accent);
+	background: var(--code-bg);
+	background: color-mix(in srgb, var(--co) var(--callout-tint, 10%), var(--bg));
+	border: 1px solid var(--border);
+	border: 1px solid color-mix(in srgb, var(--co) 24%, var(--bg));
+	border-radius: 10px; padding: 0.95rem 1.1rem; margin: 1.1rem 0;
+}
+#note-content .callout-title {
+	display: flex; align-items: center; gap: 0.5em;
+	font-weight: 700; margin: 0;
+	color: var(--co);
+	color: color-mix(in srgb, var(--co) 50%, var(--text));
+}
+#note-content .callout-icon { display: flex; align-items: center; flex-shrink: 0; }
+#note-content .callout-icon svg, #note-content .callout-title > svg {
+	width: 1.1em; height: 1.1em;
+}
+#note-content .callout-title-inner { line-height: 1.45; }
+#note-content .callout-fold { display: none; }
+#note-content .callout.is-collapsible > .callout-title { cursor: pointer; }
+#note-content .callout.is-collapsible .callout-fold {
+	display: flex; margin-left: auto; color: var(--muted); transition: transform .15s;
+}
+#note-content .callout.is-collapsed .callout-fold { transform: rotate(-90deg); }
+#note-content .callout-fold svg { width: 1em; height: 1em; }
+#note-content .callout-content > :first-child { margin-top: 0.45rem; }
+#note-content .callout-content > :last-child { margin-bottom: 0.1rem; }
+#note-content .callout[data-callout="abstract"], #note-content .callout[data-callout="summary"], #note-content .callout[data-callout="tldr"] { --co: #2a9aa8; }
+#note-content .callout[data-callout="info"], #note-content .callout[data-callout="note"], #note-content .callout[data-callout="todo"] { --co: var(--accent); }
+#note-content .callout[data-callout="tip"], #note-content .callout[data-callout="hint"], #note-content .callout[data-callout="important"] { --co: #2e9d7c; }
+#note-content .callout[data-callout="success"], #note-content .callout[data-callout="check"], #note-content .callout[data-callout="done"] { --co: #3c9a55; }
+#note-content .callout[data-callout="question"], #note-content .callout[data-callout="help"], #note-content .callout[data-callout="faq"] { --co: #c28a2c; }
+#note-content .callout[data-callout="warning"], #note-content .callout[data-callout="caution"], #note-content .callout[data-callout="attention"] { --co: #d0742e; }
+#note-content .callout[data-callout="danger"], #note-content .callout[data-callout="error"], #note-content .callout[data-callout="failure"], #note-content .callout[data-callout="fail"], #note-content .callout[data-callout="missing"], #note-content .callout[data-callout="bug"] { --co: #d24b4b; }
+#note-content .callout[data-callout="example"] { --co: #7d63cc; }
+#note-content .callout[data-callout="quote"], #note-content .callout[data-callout="cite"] { --co: var(--muted); }
+#note-content .internal-link {
+	color: var(--accent); border-bottom: 1px dashed var(--accent); cursor: help;
+}
 
 
 #note-content .cmds-props {
@@ -519,40 +630,31 @@ body.cmds-layout-wide main { padding-top: 3.5rem; }
 	.side-panel { right: 1rem; top: 4rem; width: min(280px, calc(100vw - 2rem)); }
 }
 </style>
-<link rel="stylesheet" href="https://srirangaraj-b.github.io/obsidian-shared-notes/notes/css/e2ac8b1701d38f927bafa470739d6ca7e45d6c0f.css">
+
 <style>
-html { height: auto; overflow-y: auto; }
-/* app.css makes body a fixed, contain:strict app frame — a page needs normal flow */
-body.cmds-native {
-	height: auto; min-height: 100%; overflow: visible; overflow-x: hidden;
-	contain: none; position: static;
-	user-select: text; -webkit-user-select: text;
+#note-content li.task-list-item { list-style: none !important; }
+#note-content input[type="checkbox"] {
+	all: revert !important;
+	appearance: auto !important;
+	display: inline-block !important;
+	position: static !important;
+	width: 1em !important; height: 1em !important;
+	margin: 0 0.5em 0 0 !important;
+	vertical-align: -0.1em !important;
+	opacity: 1 !important;
+	accent-color: var(--accent) !important;
 }
-body.cmds-native .app-container {
-	display: block; height: auto; width: auto; position: static;
-	overflow: visible; contain: none; background: none;
-}
-body.cmds-native #note-content.markdown-preview-view {
-	width: auto; height: auto; padding: 0; overflow: visible;
-	font-size: var(--font-text-size, 16px);
-}
-body.cmds-native button.tool-btn, body.cmds-native button.pin-btn,
-body.cmds-native button.code-copy, body.cmds-native .cmds-canvas-ui button {
-	box-shadow: none; padding: 0; font: inherit;
-}
-body.cmds-native button.tool-btn { background: var(--card-bg); }
-body.cmds-native button.pin-btn, body.cmds-native .cmds-canvas-ui button { background: transparent; }
-body.cmds-native button.pin-btn:hover, body.cmds-native .cmds-canvas-ui button:hover { background: var(--code-bg); }
-body.cmds-native button.code-copy { background: color-mix(in srgb, var(--card-bg) 92%, transparent); }
+#note-content input[type="checkbox"]::before,
+#note-content input[type="checkbox"]::after { content: none !important; display: none !important; }
 </style>
 </head>
-<body class="cmds-kind-canvas cmds-layout-wide cmds-native obsidian-app styled-scrollbars show-inline-title" style="--zoom-factor: 1; --font-text-size: 16px; --indent-size: 4;">
+<body class="cmds-kind-canvas cmds-layout-wide">
 <script>
 // Obsidian themes switch on body.theme-light / body.theme-dark
 (function(){var b=document.body,r=document.documentElement;function sync(){var d=r.dataset.theme==='dark';b.classList.toggle('theme-dark',d);b.classList.toggle('theme-light',!d);}sync();new MutationObserver(sync).observe(r,{attributes:true,attributeFilter:['data-theme']});})();
 </script>
 
-<div class="app-container">
+
 <div class="side-tools">
 	<button class="tool-btn" id="themeToggle" aria-label="Toggle theme">
 		<svg id="themeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></svg>
@@ -578,17 +680,17 @@ body.cmds-native button.code-copy { background: color-mix(in srgb, var(--card-bg
 <div class="graph-legend"><span class="lg-link">Notes</span><span class="lg-tag">Tags</span></div></aside>
 
 <main>
-	<header class="cmds-doc-header"><span class="cmds-doc-kind">Canvas</span><h1 class="cmds-doc-title">Works</h1></header><article id="note-content" class="markdown-preview-view markdown-rendered"><div class="cmds-canvas" data-w="2816" data-h="1076"><div class="cmds-canvas-world" style="width: 2816px; height: 1076px;"><div class="cv-group" style="left: 1008px; top: 48px; width: 600px; height: 980px; --node-color: var(--cv-c2);"><div class="cv-group-label">In-Progress</div></div><div class="cv-group" style="left: 48px; top: 48px; width: 460px; height: 660px; --node-color: var(--cv-c4);"><div class="cv-group-label">Completed</div></div><div class="cv-group" style="left: 2328px; top: 48px; width: 440px; height: 342px; --node-color: var(--cv-c1);"><div class="cv-group-label">Not-Started</div></div><svg class="cv-edges" width="2816" height="1076" viewBox="0 0 2816 1076"><g class="cv-edge" style="--edge-color: var(--cv-c4);"><path d="M448,140 C558.5975135344371,140 477.4024864655629,342 588,342"></path><polygon points="588,342 578.0893424530734,346.7727211302931 578.0893424530734,337.2272788697069"></polygon></g><g class="cv-edge" style="--edge-color: var(--cv-c4);"><path d="M448,268 C519.2593151805432,268 516.7406848194568,342 588,342"></path><polygon points="588,342 578.0893424530734,346.7727211302931 578.0893424530734,337.2272788697069"></polygon></g><g class="cv-edge" style="--edge-color: var(--cv-c4);"><path d="M448,416 C519.2593151805432,416 516.7406848194568,342 588,342"></path><polygon points="588,342 578.0893424530734,346.7727211302931 578.0893424530734,337.2272788697069"></polygon></g><g class="cv-edge"><path d="M1468,184 C1608.4374949933244,184 1627.5625050066756,98 1768,98"></path><polygon points="1768,98 1758.0893424530734,102.77272113029314 1758.0893424530734,93.22727886970686"></polygon></g><g class="cv-edge"><path d="M1481,328 C1614.3739573530006,328 1634.6260426469994,254 1768,254"></path><polygon points="1768,254 1758.0893424530734,258.7727211302931 1758.0893424530734,249.22727886970685"></polygon></g><g class="cv-edge"><path d="M1454,476 C1599.1708648455328,476 1622.8291351544672,402 1768,402"></path><polygon points="1768,402 1758.0893424530734,406.7727211302931 1758.0893424530734,397.2272788697069"></polygon></g><g class="cv-edge"><path d="M1461,608 C1601.5938565514155,608 1627.4061434485845,550 1768,550"></path><polygon points="1768,550 1758.0893424530734,554.7727211302931 1758.0893424530734,545.2272788697069"></polygon></g><g class="cv-edge" style="--edge-color: var(--cv-c4);"><path d="M448,578 C571.480524780226,578 464.519475219774,342 588,342"></path><polygon points="588,342 578.0893424530734,346.7727211302931 578.0893424530734,337.2272788697069"></polygon></g><g class="cv-edge"><path d="M1461,748 C1602.6957038868857,748 1626.3042961131143,678 1768,678"></path><polygon points="1768,678 1758.0893424530734,682.7727211302931 1758.0893424530734,673.2272788697069"></polygon></g><g class="cv-edge"><path d="M1461,888 C1599.15,888 1629.85,888 1768,888"></path><polygon points="1768,888 1758.0893424530734,892.7727211302931 1758.0893424530734,883.2272788697069"></polygon></g></svg><div class="cv-node cv-file" style="left: 88px; top: 100px; width: 360px; height: 80px;"><div class="cv-file-label">01-Sim card trainer</div><div class="cv-body markdown-rendered"></div></div><div class="cv-node cv-file" style="left: 88px; top: 228px; width: 360px; height: 80px;"><div class="cv-file-label">02-CAN Module</div><div class="cv-body markdown-rendered"></div></div><div class="cv-node cv-file" style="left: 88px; top: 372px; width: 360px; height: 88px;"><div class="cv-file-label">03-Power Monitoring</div><div class="cv-body markdown-rendered"></div></div><div class="cv-node cv-file" style="left: 88px; top: 528px; width: 360px; height: 100px;"><div class="cv-file-label">01-Web Design and Dev</div><div class="cv-body markdown-rendered"></div></div><div class="cv-node cv-text" style="left: 588px; top: 312px; width: 250px; height: 60px; --node-color: var(--cv-c4);"><div class="cv-body markdown-rendered"><p dir="auto">Tested and Delivered</p></div></div><div class="cv-node cv-file" style="left: 1108px; top: 128px; width: 360px; height: 112px;"><div class="cv-file-label">04-UNO Q Development Board</div><div class="cv-body markdown-rendered"></div></div><div class="cv-node cv-file" style="left: 1108px; top: 284px; width: 373px; height: 88px;"><div class="cv-file-label">05-VDAS_01AI</div><div class="cv-body markdown-rendered"></div></div><div class="cv-node cv-file" style="left: 1108px; top: 432px; width: 346px; height: 88px;"><div class="cv-file-label">06-VSK4088</div><div class="cv-body markdown-rendered"></div></div><div class="cv-node cv-file" style="left: 1115px; top: 568px; width: 346px; height: 80px;"><div class="cv-file-label">07-VDAS-01_Full_IC</div><div class="cv-body markdown-rendered"></div></div><div class="cv-node cv-file" style="left: 1108px; top: 708px; width: 353px; height: 80px;"><div class="cv-file-label">02-VLSI</div><div class="cv-body markdown-rendered"></div></div><div class="cv-node cv-file" style="left: 1108px; top: 848px; width: 353px; height: 80px;"><div class="cv-file-label">03-ZephyrRTOS</div><div class="cv-body markdown-rendered"></div></div><div class="cv-node cv-text" style="left: 1768px; top: 68px; width: 250px; height: 60px; --node-color: var(--cv-c5);"><div class="cv-body markdown-rendered"><p dir="auto">On Progress: DC-DC Convertor Integration</p></div></div><div class="cv-node cv-text" style="left: 1768px; top: 224px; width: 250px; height: 60px; --node-color: var(--cv-c5);"><div class="cv-body markdown-rendered"><p dir="auto">Matlab Integration and AI Modelling</p></div></div><div class="cv-node cv-text" style="left: 1768px; top: 372px; width: 250px; height: 60px; --node-color: var(--cv-c5);"><div class="cv-body markdown-rendered"><p dir="auto">PCB Delivered waiting for the COMPONENTS</p></div></div><div class="cv-node cv-text" style="left: 1768px; top: 520px; width: 250px; height: 60px; --node-color: var(--cv-c5);"><div class="cv-body markdown-rendered"><p dir="auto">Given to Chitra Mam For the PCB Design</p></div></div><div class="cv-node cv-text" style="left: 1768px; top: 608px; width: 250px; height: 140px; --node-color: var(--cv-c5);"><div class="cv-body markdown-rendered"><p dir="auto">VLSI Base Structure and Simulation Completed waiting for porting the Softcore and Programming</p></div></div><div class="cv-node cv-text" style="left: 1768px; top: 828px; width: 250px; height: 120px; --node-color: var(--cv-c5);"><div class="cv-body markdown-rendered"><p dir="auto">Development of Course Material For Crash Course Completed</p></div></div><div class="cv-node cv-file" style="left: 2348px; top: 68px; width: 400px; height: 120px;"><div class="cv-file-label">04-FreeRTOS</div><div class="cv-body markdown-rendered"></div></div></div></div></article>
+	<header class="cmds-doc-header"><span class="cmds-doc-kind">Canvas</span><h1 class="cmds-doc-title">Works</h1></header><article id="note-content" class="markdown-rendered"><div class="cmds-canvas" data-w="2816" data-h="1076"><div class="cmds-canvas-world" style="width: 2816px; height: 1076px;"><div class="cv-group" style="left: 1008px; top: 48px; width: 600px; height: 980px; --node-color: var(--cv-c2);"><div class="cv-group-label">In-Progress</div></div><div class="cv-group" style="left: 48px; top: 48px; width: 460px; height: 660px; --node-color: var(--cv-c4);"><div class="cv-group-label">Completed</div></div><div class="cv-group" style="left: 2328px; top: 48px; width: 440px; height: 342px; --node-color: var(--cv-c1);"><div class="cv-group-label">Not-Started</div></div><svg class="cv-edges" width="2816" height="1076" viewBox="0 0 2816 1076"><g class="cv-edge" style="--edge-color: var(--cv-c4);"><path d="M448,140 C558.5975135344371,140 477.4024864655629,342 588,342"></path><polygon points="588,342 578.0893424530734,346.7727211302931 578.0893424530734,337.2272788697069"></polygon></g><g class="cv-edge" style="--edge-color: var(--cv-c4);"><path d="M448,268 C519.2593151805432,268 516.7406848194568,342 588,342"></path><polygon points="588,342 578.0893424530734,346.7727211302931 578.0893424530734,337.2272788697069"></polygon></g><g class="cv-edge" style="--edge-color: var(--cv-c4);"><path d="M448,416 C519.2593151805432,416 516.7406848194568,342 588,342"></path><polygon points="588,342 578.0893424530734,346.7727211302931 578.0893424530734,337.2272788697069"></polygon></g><g class="cv-edge"><path d="M1468,184 C1608.4374949933244,184 1627.5625050066756,98 1768,98"></path><polygon points="1768,98 1758.0893424530734,102.77272113029314 1758.0893424530734,93.22727886970686"></polygon></g><g class="cv-edge"><path d="M1481,328 C1614.3739573530006,328 1634.6260426469994,254 1768,254"></path><polygon points="1768,254 1758.0893424530734,258.7727211302931 1758.0893424530734,249.22727886970685"></polygon></g><g class="cv-edge"><path d="M1454,476 C1599.1708648455328,476 1622.8291351544672,402 1768,402"></path><polygon points="1768,402 1758.0893424530734,406.7727211302931 1758.0893424530734,397.2272788697069"></polygon></g><g class="cv-edge"><path d="M1461,608 C1601.5938565514155,608 1627.4061434485845,550 1768,550"></path><polygon points="1768,550 1758.0893424530734,554.7727211302931 1758.0893424530734,545.2272788697069"></polygon></g><g class="cv-edge" style="--edge-color: var(--cv-c4);"><path d="M448,578 C571.480524780226,578 464.519475219774,342 588,342"></path><polygon points="588,342 578.0893424530734,346.7727211302931 578.0893424530734,337.2272788697069"></polygon></g><g class="cv-edge"><path d="M1461,748 C1602.6957038868857,748 1626.3042961131143,678 1768,678"></path><polygon points="1768,678 1758.0893424530734,682.7727211302931 1758.0893424530734,673.2272788697069"></polygon></g><g class="cv-edge"><path d="M1461,888 C1599.15,888 1629.85,888 1768,888"></path><polygon points="1768,888 1758.0893424530734,892.7727211302931 1758.0893424530734,883.2272788697069"></polygon></g></svg><div class="cv-node cv-file" style="left: 88px; top: 100px; width: 360px; height: 80px;"><div class="cv-file-label">01-Sim card trainer</div><div class="cv-body markdown-rendered"></div></div><div class="cv-node cv-file" style="left: 88px; top: 228px; width: 360px; height: 80px;"><div class="cv-file-label">02-CAN Module</div><div class="cv-body markdown-rendered"></div></div><div class="cv-node cv-file" style="left: 88px; top: 372px; width: 360px; height: 88px;"><div class="cv-file-label">03-Power Monitoring</div><div class="cv-body markdown-rendered"></div></div><div class="cv-node cv-file" style="left: 88px; top: 528px; width: 360px; height: 100px;"><div class="cv-file-label">01-Web Design and Dev</div><div class="cv-body markdown-rendered"></div></div><div class="cv-node cv-text" style="left: 588px; top: 312px; width: 250px; height: 60px; --node-color: var(--cv-c4);"><div class="cv-body markdown-rendered"><p dir="auto">Tested and Delivered</p></div></div><div class="cv-node cv-file" style="left: 1108px; top: 128px; width: 360px; height: 112px;"><div class="cv-file-label">04-UNO Q Development Board</div><div class="cv-body markdown-rendered"></div></div><div class="cv-node cv-file" style="left: 1108px; top: 284px; width: 373px; height: 88px;"><div class="cv-file-label">05-VDAS_01AI</div><div class="cv-body markdown-rendered"></div></div><div class="cv-node cv-file" style="left: 1108px; top: 432px; width: 346px; height: 88px;"><div class="cv-file-label">06-VSK4088</div><div class="cv-body markdown-rendered"></div></div><div class="cv-node cv-file" style="left: 1115px; top: 568px; width: 346px; height: 80px;"><div class="cv-file-label">07-VDAS-01_Full_IC</div><div class="cv-body markdown-rendered"></div></div><div class="cv-node cv-file" style="left: 1108px; top: 708px; width: 353px; height: 80px;"><div class="cv-file-label">02-VLSI</div><div class="cv-body markdown-rendered"></div></div><div class="cv-node cv-file" style="left: 1108px; top: 848px; width: 353px; height: 80px;"><div class="cv-file-label">03-ZephyrRTOS</div><div class="cv-body markdown-rendered"></div></div><div class="cv-node cv-text" style="left: 1768px; top: 68px; width: 250px; height: 60px; --node-color: var(--cv-c5);"><div class="cv-body markdown-rendered"><p dir="auto">On Progress: DC-DC Convertor Integration</p></div></div><div class="cv-node cv-text" style="left: 1768px; top: 224px; width: 250px; height: 60px; --node-color: var(--cv-c5);"><div class="cv-body markdown-rendered"><p dir="auto">Matlab Integration and AI Modelling</p></div></div><div class="cv-node cv-text" style="left: 1768px; top: 372px; width: 250px; height: 60px; --node-color: var(--cv-c5);"><div class="cv-body markdown-rendered"><p dir="auto">PCB Delivered waiting for the COMPONENTS</p></div></div><div class="cv-node cv-text" style="left: 1768px; top: 520px; width: 250px; height: 60px; --node-color: var(--cv-c5);"><div class="cv-body markdown-rendered"><p dir="auto">Given to Chitra Mam For the PCB Design</p></div></div><div class="cv-node cv-text" style="left: 1768px; top: 608px; width: 250px; height: 140px; --node-color: var(--cv-c5);"><div class="cv-body markdown-rendered"><p dir="auto">VLSI Base Structure and Simulation Completed waiting for porting the Softcore and Programming</p></div></div><div class="cv-node cv-text" style="left: 1768px; top: 828px; width: 250px; height: 120px; --node-color: var(--cv-c5);"><div class="cv-body markdown-rendered"><p dir="auto">Development of Course Material For Crash Course Completed</p></div></div><div class="cv-node cv-file" style="left: 2348px; top: 68px; width: 400px; height: 120px;"><div class="cv-file-label">04-FreeRTOS</div><div class="cv-body markdown-rendered"></div></div></div></div></article>
 </main>
 
 <footer class="cmds-meta">
 	
 	<a href="https://cmdspace.work" target="_blank" rel="noopener"><img src="https://cmdspace.work/assets/logos/cmds-logo-round.png" alt="CMDSPACE"></a>
 	<span>Shared via <a href="https://github.com/johnfkoo951/cmds-share" target="_blank" rel="noopener">CMDS Share</a></span>
-	<span class="cmds-theme-note">Theme: GitHub Theme (Obsidian)</span>
+	<span class="cmds-theme-note">Theme: Ocean</span>
 	
 </footer>
-</div>
+
 
 
 
